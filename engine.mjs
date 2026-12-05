@@ -508,7 +508,7 @@ async function executeRemux(options, onProgress, onLog) {
           finalArgs.push("-map", `${i + 1}`);
           finalArgs.push(`-metadata:s:s:${i}`, `language=${extractedSubtitles[i].lang}`);
         }
-        finalArgs.push("-c", "copy", "-c:s", "mov_text", "-movflags", "+faststart", options.outputPath);
+        finalArgs.push("-c", "copy", "-c:s", "mov_text", "-strict", "-2", "-movflags", "+faststart", options.outputPath);
         await runCommand(binaries.ffmpegPath, finalArgs, onLog);
       }
       const targetTag = options.doviTag || "dvh1";
@@ -534,7 +534,7 @@ async function executeRemux(options, onProgress, onLog) {
         "-c:v",
         "copy",
         "-strict",
-        "unofficial"
+        "-2"
       ];
       ffmpegArgs.push("-tag:v", "hvc1");
       let audioMapIdx = 0;

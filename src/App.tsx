@@ -217,6 +217,7 @@ export default function App() {
               subtitleStreams={mediaInfo.subtitleStreams}
               selectedAudioIndices={options.selectedAudioIndices}
               selectedSubtitleIndices={options.selectedSubtitleIndices}
+              audioMode={options.audioMode}
               onToggleAudio={handleToggleAudio}
               onToggleSubtitle={handleToggleSubtitle}
               onSelectAllAudio={handleSelectAllAudio}

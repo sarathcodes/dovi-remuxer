@@ -7,6 +7,7 @@ interface StreamSelectorProps {
   subtitleStreams: SubtitleStream[];
   selectedAudioIndices: number[];
   selectedSubtitleIndices: number[];
+  audioMode: 'smart' | 'copy' | 'force_eac3';
   onToggleAudio: (index: number) => void;
   onToggleSubtitle: (index: number) => void;
   onSelectAllAudio: () => void;
@@ -19,6 +20,7 @@ export const StreamSelector: React.FC<StreamSelectorProps> = ({
   subtitleStreams,
   selectedAudioIndices,
   selectedSubtitleIndices,
+  audioMode,
   onToggleAudio,
   onToggleSubtitle,
   onSelectAllAudio,
@@ -99,13 +101,21 @@ export const StreamSelector: React.FC<StreamSelectorProps> = ({
                   </div>
 
                   <div className="shrink-0 ml-2">
-                    {needsTranscode ? (
+                    {audioMode === 'force_eac3' || (audioMode === 'smart' && needsTranscode) ? (
                       <span
                         className="inline-flex items-center space-x-1 px-2 py-0.5 rounded text-[10px] font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20"
-                        title="Smart Transcode to E-AC-3 5.1/7.1 recommended for TV compatibility"
+                        title="Transcodes to E-AC-3 5.1/7.1 (640 kbps) for native Smart TV compatibility"
                       >
                         <AlertCircle className="w-3 h-3 mr-0.5" />
                         <span>Transcodes to E-AC-3</span>
+                      </span>
+                    ) : needsTranscode ? (
+                      <span
+                        className="inline-flex items-center space-x-1 px-2 py-0.5 rounded text-[10px] font-medium bg-rose-500/10 text-rose-400 border border-rose-500/20"
+                        title="Direct copying TrueHD/DTS into MP4 is experimental; most Smart TVs cannot play it natively. Use Smart TV Mode or pick an AC-3/E-AC-3 track."
+                      >
+                        <AlertCircle className="w-3 h-3 mr-0.5" />
+                        <span>Copy (Experimental)</span>
                       </span>
                     ) : (
                       <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded text-[10px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">

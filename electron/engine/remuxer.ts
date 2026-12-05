@@ -351,7 +351,7 @@ export async function executeRemux(
           finalArgs.push('-map', `${i + 1}`);
           finalArgs.push(`-metadata:s:s:${i}`, `language=${extractedSubtitles[i].lang}`);
         }
-        finalArgs.push('-c', 'copy', '-c:s', 'mov_text', '-movflags', '+faststart', options.outputPath);
+        finalArgs.push('-c', 'copy', '-c:s', 'mov_text', '-strict', '-2', '-movflags', '+faststart', options.outputPath);
 
         await runCommand(binaries.ffmpegPath, finalArgs, onLog);
       }
@@ -378,7 +378,7 @@ export async function executeRemux(
         '-i', options.inputPath,
         '-map', '0:v:0',
         '-c:v', 'copy',
-        '-strict', 'unofficial',
+        '-strict', '-2',
       ];
 
       // Standard MP4 FourCC tag for HEVC (preserves Dolby Vision box)
